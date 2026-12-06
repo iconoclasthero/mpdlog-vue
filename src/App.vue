@@ -132,6 +132,8 @@
       :songs="playlistAlbumSongs"
       :currentPosition="current?.song_position"
       :songID="current?.songID"
+      :currentAlbum="current?.album"
+      :currentAlbumArtist="current?.albumartist"
       :showPath="showPath"
       :plRev="player?.playlist_rev"
       @action="handleAction"
