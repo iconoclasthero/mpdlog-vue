@@ -24,6 +24,10 @@ const props = defineProps({
 
 const { songs, songID, currentPosition, plRev } = toRefs(props)
 
+const positionWidth = computed(() =>
+  songs.value.reduce((width, song) => Math.max(width, String(song.song_position).length), 0)
+)
+
 if ( debug ) console.log('[DEBUG PlaylistAlbum] songID', songID)
 
 if ( debug ) console.log('[DEBUG PlaylistAlbum] props.plRev', props.plRev)
@@ -101,7 +105,7 @@ onUnmounted(() => {
       <li v-for="song in songs" :key="song.song_position">
         <a href="#" @click.prevent="playSong(song.song_position)">
           <span :class="{ artist: song.song_position === currentPosition }">
-            ({{ song.song_position }}) <strong>{{ song.artist }}</strong>
+            ({{ String(song.song_position).padStart(positionWidth, '0') }}) <strong>{{ song.artist }}</strong>
             –
             {{ String(song.disc).padStart(2,'0') }}-{{ String(song.track).padStart(2,'0') }}
             -
