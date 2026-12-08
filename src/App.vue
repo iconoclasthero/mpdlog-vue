@@ -1235,7 +1235,7 @@ const handleAction = (action) => {
         cmd: 'replace',
         args: {
           url: action.url,
-          upscaler: action.upscaler || 'web'
+          upscaler: action.upscaler || 'web-cloudinary'
         }
       }, "handleAction")
       return
