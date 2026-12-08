@@ -19,6 +19,8 @@ const props = defineProps({
   songs: { type: Array, required: true },
   songID: { type: Number, default: null },
   currentPosition: { type: Number, default: null },
+  currentAlbum: { type: String, default: null },
+  currentAlbumArtist: { type: String, default: null },
   showPath: Boolean,
 })
 
@@ -41,6 +43,28 @@ const request = () => {
   if ( debug ) console.log('[DEBUG PlaylistAlbum] Requesting playlist_album')
   emit('action', { type: 'playlist_album' })
 }
+
+// Refresh the album playlist when playback moves to a different album.
+watch(
+  () => [props.currentAlbum, props.currentAlbumArtist],
+  ([album, albumartist]) => {
+    const displayed = songs.value[0]
+    if (!album || !displayed?.album) return
+
+    const sameAlbum = displayed.album === album &&
+      (!albumartist || !displayed.albumartist || displayed.albumartist === albumartist)
+
+    if (!sameAlbum) {
+      if (debug) console.log('[DEBUG PlaylistAlbum] Playing album changed; refreshing playlist_album', {
+        from: displayed.album,
+        fromArtist: displayed.albumartist,
+        to: album,
+        toArtist: albumartist,
+      })
+      request()
+    }
+  }
+)
 
 const currentPos = computed(() => {
   const cur = songs.value.find(s => s.song_position >= 0 && s.song_position === s.song_position && s.isCurrent)
