@@ -73,7 +73,8 @@
       <br>
       <span class="album">
         <span v-if="entry.audio.disc_subtitle">
-          {{ entry.audio.disc_subtitle }}
+<!--          {{ entry.audio.disc_subtitle }}  -->
+          {{ formatSetName(entry.audio.disc_subtitle) }}
           <br>
         </span>
         <strong>
@@ -103,6 +104,7 @@
 import { ref, computed, watch } from 'vue'
 import { sec2sex } from '@/utils/time.js'
 import { LAST_FM_URL } from '@/utils/links.js'
+import { formatSetName } from '@/utils/formatSetName'
 
 //import onIcon from '@/assets/last-fm-on.vue'
 //import offIcon from '@/assets/last-fm-off.vue'

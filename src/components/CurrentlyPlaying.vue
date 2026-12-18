@@ -68,7 +68,7 @@
     <!-- Album -->
     <span class="album">
       <span v-if="current.disc_subtitle">
-        {{ current.disc_subtitle }}
+          {{ formatSetName(current.disc_subtitle) }}
         <br>
       </span>
       <strong>
@@ -296,6 +296,7 @@
 <script setup>
 import { ref, computed, watch, watchEffect, onMounted, onUnmounted, inject } from 'vue'
 import { sec2sex } from '@/utils/time.js'
+import { formatSetName } from '@/utils/formatSetName'
 
 const debugRef = inject('componentDebug') || ref(false) // gets the reactive ref
 
