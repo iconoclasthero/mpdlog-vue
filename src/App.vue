@@ -685,12 +685,25 @@ const requestLog = () => {
 //      logAndSend(JSON.stringify({ system: 'mpd', cmd: 'json-log' }))
       sendCommand({ system: 'mpd', cmd: 'json-log' }, "requestLog")
     }
-    else if (viewMode.value === "long" || ( viewMode.value === "log" && loglines.value != "" )) {
+//    else if (viewMode.value === "long" || ( viewMode.value === "log" && logLines.value != "" )) {
+//      if (viewMode.value === "long") {
+//        logLines.value = 100
+//      }
+////      console.log("[App] logAndSend JSON, logLines=", logLines.value)
+////      logAndSend(JSON.stringify({ system: 'mpd', cmd: 'json-log-stream', args: logLines.value }))
+//      console.log("[App] sendCommand JSON, logLines=", logLines.value)
+//      sendCommand({ system: 'mpd', cmd: 'json-log-stream', args: logLines.value }, "requestLog")
+//    }
+    else if (viewMode.value === "long" || ( viewMode.value === "log" && logLines.value != "" )) {
       if (viewMode.value === "long") {
         logLines.value = 100
+        logEntries.value = []
+        logBuffer.length = 0
+        if (logFlushTimer) {
+          clearTimeout(logFlushTimer)
+          logFlushTimer = null
+        }
       }
-//      console.log("[App] logAndSend JSON, logLines=", logLines.value)
-//      logAndSend(JSON.stringify({ system: 'mpd', cmd: 'json-log-stream', args: logLines.value }))
       console.log("[App] sendCommand JSON, logLines=", logLines.value)
       sendCommand({ system: 'mpd', cmd: 'json-log-stream', args: logLines.value }, "requestLog")
     }
