@@ -43,7 +43,7 @@ sed -i -E '
 
 grep -A3 'CHANGE THESE TWO' "$appvue"
 printf \\n
-read -rp "Press enter to commit and push"
+read -rp "Press enter to commit and push—or ^C to bail out"
 
 git commit -m "building production $(date)" -a
 git push
