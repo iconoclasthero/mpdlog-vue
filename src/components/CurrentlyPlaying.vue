@@ -67,10 +67,15 @@
 
     <!-- Album -->
     <span class="album">
+      <span v-if="current.disc_subtitle">
+        {{ current.disc_subtitle }}
+        <br>
+      </span>
       <strong>
         <a :href="`https://musicbrainz.org/release/${current.musicbrainz_albumid}`" target="_blank">
           {{ albumDisplay }}&nbsp
         </a>
+
       </strong>
         <a v-if="viewMode !== 'album'"
           href="#" @click.prevent="$emit('action', { type: 'playlist_album', n: null })" title="Playlist|album"
