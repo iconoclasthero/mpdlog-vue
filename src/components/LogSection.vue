@@ -167,6 +167,30 @@ const formatAlbum = (album, year) => {
   return `${clean} ${y ? `(${y})` : ''}`
 }
 
+//const logEntries = computed(() => {
+//  const list = internalEntries.value || []
+//  const result = []
+//
+//  for (let i = 0; i < list.length; i++) {
+//    const cur = list[i]
+//    const next = list[i + 1]
+//
+//    if (
+//      cur?.action === 'skipped' &&
+//      next?.action === 'ignored' &&
+//      cur.file === next.file
+//    ) {
+//      result.push({ ...cur, action: 'skipped-ignored' })
+//      i++
+//      continue
+//    }
+//
+//    result.push(cur)
+//  }
+//
+//  return result
+//})
+
 const logEntries = computed(() => {
   const list = internalEntries.value || []
   const result = []
@@ -176,11 +200,23 @@ const logEntries = computed(() => {
     const next = list[i + 1]
 
     if (
-      cur?.action === 'skipped' &&
-      next?.action === 'ignored' &&
-      cur.file === next.file
+      next &&
+      cur.file === next.file &&
+      ['played', 'skipped', 'ignored'].includes(cur.action) &&
+      ['played', 'skipped', 'ignored'].includes(next.action) &&
+      (cur.action !== 'played' || next.action !== 'played')
     ) {
-      result.push({ ...cur, action: 'skipped-ignored' })
+      const actions = [cur.action, next.action]
+
+      result.push({
+        ...cur,
+        action: actions.includes('ignored')
+          ? 'ignored'
+          : actions.includes('skipped')
+            ? 'skipped'
+            : 'played'
+      })
+
       i++
       continue
     }
